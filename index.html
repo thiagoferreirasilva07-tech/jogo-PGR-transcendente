@@ -1,48 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guerra Fria: O Desafio Medieval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="container-jogo">
+    <!-- Cabeçalho com placar, rodada e controles -->
+    <header class="barra-superior">
+      <div class="info-status">
+        <span class="etiqueta" id="texto-rodada">Rodada 1/8</span>
+        <span class="etiqueta" id="texto-pontos">Pontos: 0</span>
       </div>
-    </div>
+      <div class="botoes-topo">
+        <button type="button" id="botao-tema" class="botao-icone" aria-label="Alternar tema claro ou escuro">
+          Tema
+        </button>
+        <button type="button" id="botao-tela-cheia" class="botao-icone" aria-label="Alternar tela cheia">
+          Tela Cheia
+        </button>
+      </div>
+    </header>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Tela Inicial -->
+    <section id="tela-inicio" class="tela ativa">
+      <h1>Guerra Fria: O Desafio Medieval</h1>
+      <p class="subtitulo">Inverno no castelo! Mire sua catapulta e atire apenas nos alvos que mostram <strong>fatos reais</strong> da Idade Média.</p>
+      <div class="caixa-regras">
+        <p><strong>Acerto (Fato Real):</strong> +100 pontos</p>
+        <p><strong>Erro (Mito/Ficção):</strong> -50 pontos e a catapulta quebra por 3 segundos!</p>
+      </div>
+      <button type="button" id="botao-iniciar" class="botao-principal">Começar Desafio</button>
+    </section>
+
+    <!-- Tela do Jogo -->
+    <section id="tela-jogo" class="tela">
+      <!-- Cenário de neve e campo de treino -->
+      <div class="campo-batalha" id="campo-batalha">
+        <div class="neve-fundo" aria-hidden="true"></div>
+        
+        <!-- Grade onde os alvos aparecem -->
+        <div class="area-alvos" id="area-alvos"></div>
+
+        <!-- Aviso de catapulta quebrada por 3 segundos -->
+        <div class="aviso-quebrada escondido" id="aviso-quebrada" role="alert">
+          <p class="titulo-quebrada">Catapulta Quebrada!</p>
+          <p>Consertando em <span id="contador-conserto">3</span>s...</p>
+        </div>
+
+        <!-- Catapulta visual na base -->
+        <div class="base-catapulta" id="base-catapulta" aria-hidden="true">
+          <div class="catapulta-corpo"></div>
+          <div class="catapulta-braco" id="catapulta-braco"></div>
+        </div>
+      </div>
+
+      <!-- Caixa de explicação após cada tiro -->
+      <div class="painel-explicacao" id="painel-explicacao" aria-live="polite">
+        <p id="texto-explicacao">Escolha um alvo acima e clique para atirar!</p>
+        <button type="button" id="botao-proxima" class="botao-secundario escondido">Próxima Rodada</button>
+      </div>
+    </section>
+
+    <!-- Tela Final -->
+    <section id="tela-fim" class="tela">
+      <h2>Fim do Desafio!</h2>
+      <p class="pontuacao-final" id="pontuacao-final">Você fez 0 pontos!</p>
+      <p class="mensagem-desempenho" id="mensagem-desempenho"></p>
+      <button type="button" id="botao-reiniciar" class="botao-principal">Jogar Novamente</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>

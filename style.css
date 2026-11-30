@@ -1,259 +1,363 @@
+/* Variáveis de cores para tema claro (padrão) e tema escuro */
 :root {
-  --bg: #f1f5f9;
-  --panel: #ffffff;
-  --panel-2: #f8fafc;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --brand: #2563eb;
-  --brand-ink: #ffffff;
-  --accent: #f59e0b;
-  --correct: #16a34a;
-  --shadow: 0 10px 30px rgb(15 23 42 / 0.08);
+  --cor-fundo: #e6f0f7;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1b2a38;
+  --cor-texto-suave: #4a6075;
+  --cor-primaria: #1d5fa7;
+  --cor-primaria-hover: #14467d;
+  --cor-acerto: #1b7a3d;
+  --cor-erro: #b82525;
+  --cor-borda: #b8cde0;
+  --cor-campo-ceu: #cfe4f5;
+  --cor-campo-neve: #f4f9fc;
+  --cor-madeira: #7a4b26;
 }
 
 [data-theme="dark"] {
-  --bg: #0b1120;
-  --panel: #111827;
-  --panel-2: #0f172a;
-  --ink: #f8fafc;
-  --muted: #94a3b8;
-  --line: #1f2937;
-  --brand: #3b82f6;
-  --brand-ink: #ffffff;
-  --accent: #fbbf24;
-  --correct: #22c55e;
-  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  --cor-fundo: #0f1924;
+  --cor-cartao: #182635;
+  --cor-texto: #eef5fc;
+  --cor-texto-suave: #a8bfd4;
+  --cor-primaria: #4da3ff;
+  --cor-primaria-hover: #2d88eb;
+  --cor-acerto: #2fb35d;
+  --cor-erro: #e64c4c;
+  --cor-borda: #2d4359;
+  --cor-campo-ceu: #132336;
+  --cor-campo-neve: #1f3347;
+  --cor-madeira: #9c6234;
 }
 
 * {
   box-sizing: border-box;
-}
-
-html,
-body {
   margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-.app {
-  width: min(760px, 100%);
-  margin: 0 auto;
-  padding: clamp(14px, 3vw, 26px);
-}
-
-.top {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  justify-content: center;
+  padding: 12px;
 }
 
-.kicker {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brand);
+.container-jogo {
+  width: 100%;
+  max-width: 720px;
+  background-color: var(--cor-cartao);
+  border: 2px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Barra superior */
+.barra-superior {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--cor-borda);
+  margin-bottom: 16px;
+}
+
+.info-status {
+  display: flex;
+  gap: 10px;
+}
+
+.etiqueta {
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.botoes-topo {
+  display: flex;
+  gap: 8px;
+}
+
+/* Botões com tamanho mínimo de 44x44px para celular e acessibilidade */
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.botao-icone {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+  font-size: 0.9rem;
+}
+
+.botao-icone:hover {
+  border-color: var(--cor-primaria);
+}
+
+.botao-principal {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  width: 100%;
+  max-width: 280px;
+  margin-top: 12px;
+}
+
+.botao-principal:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+.botao-secundario {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  margin-top: 10px;
+}
+
+/* Controle das telas */
+.tela {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tela.ativa {
+  display: flex;
 }
 
 h1 {
-  margin: 4px 0 0;
-  font-size: clamp(22px, 4.6vw, 30px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
 }
 
-.subtitle {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.btn {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
-  border-radius: 10px;
-  padding: 9px 13px;
-  font-size: 13px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.btn:hover {
-  border-color: var(--brand);
-}
-
-.btn-primary {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--brand-ink);
-}
-
-.btn.full {
-  width: 100%;
-  margin-top: 16px;
-}
-
-.hud {
-  display: flex;
-  gap: 8px;
+h2 {
+  font-size: 1.5rem;
   margin-bottom: 10px;
 }
 
-.pill {
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
-  border-radius: 999px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 6px 11px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.subtitulo {
+  color: var(--cor-texto-suave);
+  margin-bottom: 16px;
+  max-width: 540px;
 }
 
-.pill strong {
-  color: var(--ink);
+.caixa-regras {
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 480px;
+  text-align: left;
 }
 
-.board {
+.caixa-regras p + p {
+  margin-top: 6px;
+}
+
+/* Campo de batalha nevado */
+.campo-batalha {
   position: relative;
-  height: min(58vh, 420px);
-  min-height: 300px;
+  width: 100%;
+  min-height: 310px;
+  background: linear-gradient(180deg, var(--cor-campo-ceu) 65%, var(--cor-campo-neve) 65%);
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
-  box-shadow: var(--shadow);
 }
 
-.start-hint {
+/* Flocos de neve decorativos */
+.neve-fundo {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #ffffff 2px, transparent 3px),
+    radial-gradient(circle, #ffffff 1.5px, transparent 2.5px);
+  background-size: 60px 60px, 90px 90px;
+  background-position: 0 0, 30px 30px;
+  opacity: 0.65;
+  animation: cairNeve 8s linear infinite;
 }
 
-.target {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #ffffff 0 18%, var(--accent) 19% 40%, #ffffff 41% 52%, var(--brand) 53% 100%);
-  box-shadow: 0 6px 16px rgb(37 99 235 / 0.35);
-  cursor: pointer;
-  animation: pop 0.18s ease;
-}
-
-.target:active {
-  transform: scale(0.94);
-}
-
-@keyframes pop {
+@keyframes cairNeve {
   from {
-    transform: scale(0.6);
-    opacity: 0;
+    background-position: 0 0, 30px 30px;
   }
   to {
-    transform: scale(1);
-    opacity: 1;
+    background-position: 0 60px, 30px 90px;
   }
 }
 
-.bottom {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-}
-
-code {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-}
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
+/* Grade de alvos */
+.area-alvos {
+  position: relative;
+  z-index: 2;
   display: grid;
-  place-items: center;
-  padding: 18px;
-  background: rgb(2 6 23 / 0.55);
-  backdrop-filter: blur(6px);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  width: 100%;
 }
 
-.overlay[hidden] {
-  display: none;
-}
-
-.modal {
-  width: min(360px, 100%);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 26px;
+/* Botão-alvo medieval */
+.alvo-btn {
+  background-color: var(--cor-cartao);
+  color: var(--cor-texto);
+  border: 3px solid var(--cor-madeira);
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 76px;
   text-align: center;
-  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  font-weight: 600;
+  font-size: 0.98rem;
+  box-shadow: 0 4px 0 var(--cor-madeira);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.modal-icon {
-  font-size: 40px;
+.alvo-btn:hover:not(:disabled) {
+  border-color: var(--cor-primaria);
+  transform: translateY(-2px);
 }
 
-.modal h2 {
-  margin: 8px 0 0;
-  font-size: 22px;
+.alvo-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
 }
 
-.modal p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
+.alvo-btn.acertou {
+  background-color: var(--cor-acerto);
+  color: #ffffff;
+  border-color: #114f27;
 }
 
-@media (min-width: 700px) {
-  html.is-fullscreen .app,
-  html.is-standalone .app {
-    width: min(1000px, 100%);
-  }
-
-  html.is-fullscreen .board,
-  html.is-standalone .board {
-    height: min(68vh, 560px);
-  }
+.alvo-btn.errou {
+  background-color: var(--cor-erro);
+  color: #ffffff;
+  border-color: #751414;
 }
 
+/* Aviso quando a catapulta quebra por 3 segundos */
+.aviso-quebrada {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-color: rgba(184, 37, 37, 0.92);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.titulo-quebrada {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+/* Catapulta visual na base */
+.base-catapulta {
+  position: relative;
+  z-index: 2;
+  margin: 14px auto 0;
+  width: 90px;
+  height: 36px;
+}
+
+.catapulta-corpo {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 70px;
+  height: 16px;
+  background-color: var(--cor-madeira);
+  border-radius: 4px;
+}
+
+.catapulta-braco {
+  position: absolute;
+  bottom: 12px;
+  left: 40px;
+  width: 10px;
+  height: 32px;
+  background-color: var(--cor-madeira);
+  border-radius: 4px;
+  transform-origin: bottom center;
+  transition: transform 0.25s ease;
+}
+
+.catapulta-braco.atirando {
+  transform: rotate(-35deg);
+}
+
+/* Painel de explicação */
+.painel-explicacao {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  background-color: var(--cor-fundo);
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pontuacao-final {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 8px 0;
+}
+
+.mensagem-desempenho {
+  color: var(--cor-texto-suave);
+  margin-bottom: 14px;
+  max-width: 480px;
+}
+
+.escondido {
+  display: none !important;
+}
+
+/* Respeitar preferência do usuário por menos movimento */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+  .neve-fundo {
+    animation: none;
+  }
+
+  button,
+  .catapulta-braco {
+    transition: none;
   }
 }
